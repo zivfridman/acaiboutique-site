@@ -626,29 +626,6 @@ body.menu-open{overflow:hidden;}
       }
     }, true);
   })();
-</script><!-- Google tag (gtag.js) - Acai Boutique / Google Ads -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18366581363"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18366581363');
-
-  // Acai Boutique conversion tracking: WhatsApp + phone clicks
-  (function(){
-    var WA_LABEL  = 'AW-18366581363/eK3KCICP7IAdEPOU77VE';
-    var TEL_LABEL = 'AW-18366581363/_YNYCIOP7IAdEPOU77VE';
-    document.addEventListener('click', function(e){
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if(!a) return;
-      var href = a.getAttribute('href') || '';
-      if(/wa\.me|whatsapp\.com/i.test(href)){
-        gtag('event','conversion',{'send_to': WA_LABEL});
-      } else if(/^tel:/i.test(href)){
-        gtag('event','conversion',{'send_to': TEL_LABEL});
-      }
-    }, true);
-  })();
 </script></head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן</a>
