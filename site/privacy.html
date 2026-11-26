@@ -231,6 +231,18 @@ footer a:hover{color:var(--purple);}
   gtag('js', new Date());
   gtag('config', 'AW-18366581363');
 
+  // Meta Pixel - Acai Boutique
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2333147580811765');
+  fbq('track', 'PageView');
+
   // Acai Boutique conversion tracking: WhatsApp + phone clicks
   (function(){
     var WA_LABEL  = 'AW-18366581363/eK3KCICP7IAdEPOU77VE';
@@ -241,13 +253,16 @@ footer a:hover{color:var(--purple);}
       var href = a.getAttribute('href') || '';
       if(/wa\.me|whatsapp\.com/i.test(href)){
         gtag('event','conversion',{'send_to': WA_LABEL});
+        if(window.fbq) fbq('track','Contact',{content_name:'whatsapp'});
       } else if(/^tel:/i.test(href)){
         gtag('event','conversion',{'send_to': TEL_LABEL});
+        if(window.fbq) fbq('track','Contact',{content_name:'phone'});
       }
     }, true);
   })();
 </script></head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2333147580811765&amp;ev=PageView&amp;noscript=1"></noscript>
 <a class="skip" href="#main">דלגו לתוכן</a>
 <nav class="top" aria-label="ניווט ראשי">
   <div class="wrap">
@@ -265,7 +280,7 @@ footer a:hover{color:var(--purple);}
 <ul>
   <li><b>טופס יצירת קשר:</b> הפרטים שאתם ממלאים בטופס (שם, טלפון ופרטי האירוע) אינם נשמרים בשרתי האתר. לחיצה על "שלחו" פותחת הודעת וואטסאפ מוכנה מהטלפון או מהמחשב שלכם אל מספר העסק, ורק אתם מחליטים אם לשלוח אותה.</li>
   <li><b>פנייה בוואטסאפ, בטלפון או באינסטגרם:</b> המידע שתמסרו לנו משמש אך ורק לצורך מתן הצעת מחיר ותיאום האירוע, ולא יועבר לצדדים שלישיים.</li>
-  <li><b>נתוני גלישה:</b> האתר מאוחסן בשירות אחסון (Netlify) שעשוי לשמור יומני שרת טכניים (כגון כתובת IP וסוג הדפדפן) לצורכי אבטחה ותפעול. האתר אינו מציב קובצי עוגיות (Cookies) לצורכי פרסום.</li>
+  <li><b>נתוני גלישה:</b> האתר מאוחסן בשירות אחסון (Netlify) שעשוי לשמור יומני שרת טכניים (כגון כתובת IP וסוג הדפדפן) לצורכי אבטחה ותפעול. בנוסף, האתר משתמש בכלי מדידה ופרסום של Google (Google Ads) ושל Meta (Meta Pixel), שעשויים להציב קובצי עוגיות (Cookies) ולאסוף מידע על הגלישה באתר (כגון צפייה בעמודים ולחיצה על כפתורי וואטסאפ או טלפון), כדי למדוד את יעילות הפרסום ולהציג מודעות רלוונטיות. ניתן לחסום או למחוק עוגיות דרך הגדרות הדפדפן.</li>
 </ul>
 <h2 style="font-size:20px;color:var(--purple);margin-top:24px;">קישורים לאתרים חיצוניים</h2>
 <p>האתר כולל קישורים לוואטסאפ ולאינסטגרם. השימוש בשירותים אלה כפוף למדיניות הפרטיות שלהם.</p>

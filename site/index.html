@@ -611,6 +611,18 @@ body.menu-open{overflow:hidden;}
   gtag('js', new Date());
   gtag('config', 'AW-18366581363');
 
+  // Meta Pixel - Acai Boutique
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2333147580811765');
+  fbq('track', 'PageView');
+
   // Acai Boutique conversion tracking: WhatsApp + phone clicks
   (function(){
     var WA_LABEL  = 'AW-18366581363/eK3KCICP7IAdEPOU77VE';
@@ -621,13 +633,16 @@ body.menu-open{overflow:hidden;}
       var href = a.getAttribute('href') || '';
       if(/wa\.me|whatsapp\.com/i.test(href)){
         gtag('event','conversion',{'send_to': WA_LABEL});
+        if(window.fbq) fbq('track','Contact',{content_name:'whatsapp'});
       } else if(/^tel:/i.test(href)){
         gtag('event','conversion',{'send_to': TEL_LABEL});
+        if(window.fbq) fbq('track','Contact',{content_name:'phone'});
       }
     }, true);
   })();
 </script></head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2333147580811765&amp;ev=PageView&amp;noscript=1"></noscript>
 <a class="skip" href="#main">דלגו לתוכן</a>
 <div class="window-light" aria-hidden="true"></div>
 <nav class="top" aria-label="ניווט ראשי">
@@ -1047,6 +1062,8 @@ function sendToWhatsapp(e){
   var phone=document.getElementById('f-phone').value.trim();
   var details=document.getElementById('f-details').value.trim();
   var msg="היי, שמי "+name+" (טלפון: "+phone+"). "+details;
+  if(window.gtag) gtag('event','conversion',{'send_to':'AW-18366581363/eK3KCICP7IAdEPOU77VE'});
+  if(window.fbq) fbq('track','Lead',{content_name:'quote_form'});
   window.open("https://wa.me/972545933298?text="+encodeURIComponent(msg),"_blank","noopener");
   return false;
 }
